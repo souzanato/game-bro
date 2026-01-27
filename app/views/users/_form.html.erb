@@ -1,0 +1,35 @@
+<%= form_with(model: user, local: true, class: "needs-validation row") do |f| %>
+
+  <div class="col-md-6">
+    <!-- Full Name -->
+    <div class="mb-3">
+      <%= f.label :full_name, "Nome completo", class: "form-label" %>
+      <%= f.text_field :full_name, class: "form-control", placeholder: "Ex: Renato de Souza" %>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <%= f.label :email, "E-mail", class: "form-label" %>
+      <%= f.email_field :email, class: "form-control", placeholder: "email@exemplo.com" %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <!-- Password -->
+    <div class="mb-3">
+      <%= f.label :password, "Senha", class: "form-label" %>
+      <%= f.password_field :password, class: "form-control" %>
+    </div>
+
+    <!-- Password Confirmation -->
+    <div class="mb-3">
+      <%= f.label :password_confirmation, "Confirmação da senha", class: "form-label" %>
+      <%= f.password_field :password_confirmation, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="col-xs-12 col-sm-12 col-md-3">
+    <%= f.submit "Salvar Usuário", class: "btn btn-primary btn-lg w-100" %>
+  </div>
+
+<% end %>

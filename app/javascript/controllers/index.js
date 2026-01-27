@@ -6,3 +6,15 @@ import { application } from "./application"
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import LayoutController from "./layout_controller"
+application.register("layout", LayoutController)
+
+import SignInController from "./sign_in_controller"
+application.register("sign-in", SignInController)
+
+import UserController from "./user_controller"
+application.register("user", UserController)
+
+import UsersController from "./users_controller"
+application.register("users", UsersController)

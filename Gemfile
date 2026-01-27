@@ -54,9 +54,15 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-end
 
-group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "byebug", "~> 12.0"
+  gem "letter_opener", "~> 1.10"
 end
+
+gem "devise", "~> 4.9"
+
+gem "client_side_validations", "~> 22.3"
+
+gem "active_link_to", "~> 1.0"

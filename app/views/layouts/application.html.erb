@@ -18,12 +18,367 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
-
   <body>
-    <%= yield %>
+
+
+  <div class="app-container" data-controller="layout">
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         HEADER / TOP BAR
+    ═══════════════════════════════════════════════════════════════ -->
+    <header class="header">
+      <!-- Left Section -->
+      <div class="header-left">
+        <!-- Menu Toggle -->
+        <button class="menu-toggle" data-action="click->layout#toggleSidebar" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        
+        <!-- Logo -->
+        <a href="/" class="logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span class="logo-text">GAME BRO</span>
+        </a>
+      </div>
+      
+      <!-- Center Section - Search -->
+      <div class="header-center">
+        <div class="search-container">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </span>
+          <input 
+            type="text" 
+            class="search-input" 
+            placeholder="Search games, players, tournaments..."
+            data-layout-target="searchInput"
+          >
+          <span class="search-shortcut">⌘K</span>
+        </div>
+      </div>
+      
+      <!-- Right Section -->
+      <div class="header-right">
+        <!-- Notifications -->
+        <button class="icon-btn notifications" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge-dot"></span>
+        </button>
+        
+        <!-- Messages -->
+        <button class="icon-btn messages" aria-label="Messages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="badge-count">3</span>
+        </button>
+        
+        <!-- Divider -->
+        <div class="header-divider"></div>
+        
+        <!-- User Profile -->
+        <button class="user-profile">
+          <div class="user-avatar">👤</div>
+          <div class="user-info">
+            <p class="user-name">Player One</p>
+            <p class="user-status">● Online</p>
+          </div>
+        </button>
+      </div>
+    </header>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         MAIN WRAPPER (Sidebar + Content)
+    ═══════════════════════════════════════════════════════════════ -->
+    <div class="main-wrapper">
+      
+      <!-- Sidebar Overlay (Mobile) -->
+      <div class="sidebar-overlay" data-layout-target="overlay" data-action="click->layout#closeOverlay"></div>
+      
+      <!-- ═══════════════════════════════════════════════════════════════
+           SIDEBAR
+      ═══════════════════════════════════════════════════════════════ -->
+      <aside class="sidebar" data-layout-target="sidebar">
+        <nav class="sidebar-nav">
+          
+          <!-- Dashboard -->
+          <%= active_link_to root_path,
+              class: "nav-item",
+              active: :exclusive,
+              data: { page: "dashboard" } do %>
+
+            <span class="nav-icon">
+              <i class="fas fa-home"></i>
+            </span>
+            <span class="nav-label">Home</span>
+          <% end %>
+
+          <!-- Users -->
+          <%= active_link_to users_path,
+              class: "nav-item",
+              active: :inclusive,
+              data: { page: "dashboard" } do %>
+
+            <span class="nav-icon">
+              <i class="fas fa-users"></i>
+            </span>
+            <span class="nav-label">Users</span>
+
+          <% end %>
+
+          <!-- Dashboard -->
+          <!-- <button class="nav-item active" data-page="dashboard" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button> -->
+          
+          <!-- Games with Submenu -->
+          <!-- <button class="nav-item has-submenu" data-toggle="gamesSubmenu" data-action="click->layout#toggleSubmenu">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="6" y1="3" x2="6" y2="15"></line>
+                <circle cx="18" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <path d="M18 9a9 9 0 0 1-9 9"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Games</span>
+            <span class="nav-badge">12</span>
+            <span class="nav-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </button> -->
+          
+          <!-- Games Submenu -->
+          <!-- <div class="submenu" id="gamesSubmenu">
+            <button class="submenu-item" data-action="click->layout#setActiveSubmenu">My Library</button>
+            <button class="submenu-item" data-action="click->layout#setActiveSubmenu">Favorites</button>
+            <button class="submenu-item" data-action="click->layout#setActiveSubmenu">Recent</button>
+          </div> -->
+          
+          <!-- Store -->
+          <!-- <button class="nav-item" data-page="store" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Store</span>
+            <span class="nav-badge new">NEW</span>
+          </button> -->
+          
+          <!-- Community -->
+          <!-- <button class="nav-item" data-page="community" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Community</span>
+          </button> -->
+          
+          <!-- Tournaments -->
+          <!-- <button class="nav-item" data-page="tournaments" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Tournaments</span>
+          </button> -->
+          
+          <!-- Achievements -->
+          <!-- <button class="nav-item" data-page="achievements" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </span>
+            <span class="nav-label">Achievements</span>
+          </button> -->
+          
+          <!-- Divider -->
+          <!-- <div class="sidebar-divider"></div> -->
+          
+          <!-- Settings -->
+          <!-- <button class="nav-item" data-page="settings" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button> -->
+          
+          <!-- Help -->
+          <!-- <button class="nav-item" data-page="help" data-action="click->layout#setActiveNav">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Help & Support</span>
+          </button> -->
+          
+        </nav>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+           <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "logout-btn",
+                    data: {action: "click->layout#logout", turbo: true} do %>
+
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </span>
+            <span class="logout-text">Logout</span>
+
+
+          <% end %>
+        </div>
+      </aside>
+      
+      <!-- ═══════════════════════════════════════════════════════════════
+           CONTENT AREA
+      ═══════════════════════════════════════════════════════════════ -->
+      <main class="content-area" data-layout-target="contentArea">
+        <!-- Page Content -->
+        <div class="page-content">
+          
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb">
+            <span>Home</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span class="breadcrumb-current">Dashboard</span>
+          </nav>
+
+
+          <%= yield %>
+
+
+          <!-- Content Placeholder -->
+          <!-- <div class="content-placeholder">
+            <div class="placeholder-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="url(#placeholderGrad)" stroke-width="1.5">
+                <defs>
+                  <linearGradient id="placeholderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00F0FF"></stop>
+                    <stop offset="100%" stop-color="#FF00E5"></stop>
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            
+            <h2 class="placeholder-title">Your Content Here</h2>
+            
+            <p class="placeholder-text">
+              Replace this placeholder with your actual content. Use the design system components to build amazing gaming experiences.
+            </p>
+            
+            <button class="btn-primary">Get Started</button>
+
+          </div> -->
+          
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             FOOTER
+        ═══════════════════════════════════════════════════════════════ -->
+        <footer class="footer">
+          <div class="footer-content">
+            <!-- Left -->
+            <div class="footer-left">
+              <span class="footer-copyright">
+                © 2025 <span>NEXUS</span> Gaming Platform
+              </span>
+              <nav class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Support</a>
+              </nav>
+            </div>
+            
+            <!-- Right -->
+            <div class="footer-right">
+              <span class="footer-status">
+                Status: <span>● All Systems Operational</span>
+              </span>
+              <div class="footer-social">
+                <button class="social-btn" aria-label="Twitter">𝕏</button>
+                <button class="social-btn" aria-label="Discord">📱</button>
+                <button class="social-btn" aria-label="YouTube">📺</button>
+              </div>
+            </div>
+          </div>
+        </footer>
+        
+      </main>
+      
+    </div>
+    
+  </div>
+
+
   </body>
+
 </html>

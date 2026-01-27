@@ -1,0 +1,40 @@
+<%
+=begin
+%>
+<div id="<%= dom_id user %>" class="row mb-1 user ps-2 pt-4 pb-4 pr-2">
+    <div class="col">
+        <strong><%= user.full_name %></strong><br/>
+        <%= mail_to user.email %> <br/>
+        <%= user.created_at %><br/>
+        <%= link_to "Show this user", user %>
+    </div>
+</div>
+<%
+=end
+%>
+
+<turbo-frame id="<%= dom_id user %>">
+  <div class="border p-2 mb-2 d-flex justify-content-between" 
+    data-controller="user" 
+    data-user-name-value="<%=user.full_name%>">
+
+    <div>
+      <strong data-user-target="fullName"><%= user.full_name %></strong><br>
+      <%= user.email %>
+    </div>
+
+    <div>
+      <%= link_to "Editar",
+            edit_user_path(user),
+            data: { turbo_frame: "modal" },
+            class: "btn btn-sm btn-primary" %>
+
+      <%= link_to "Excluir",
+            user_path(user),
+            data: { turbo_method: :delete,
+                    turbo_confirm: "Tem certeza?" },
+            class: "btn btn-sm btn-danger" %>
+    </div>
+
+  </div>
+</turbo-frame>

@@ -1,0 +1,26 @@
+<%
+=begin
+%>
+<div class="container">
+  <% content_for :title, "New user" %>
+
+  <h1>New user</h1>
+
+  <%= render "form", user: @user %>
+
+  <br>
+
+  <div>
+    <%= link_to "Back to users", users_path %>
+  </div>
+</div>
+<%
+=end
+%>
+
+<turbo-frame id="modal">
+  <div class="p-3 border bg-white">
+    <h2>Novo Usuário</h2>
+    <%= render "form", user: @user %>
+  </div>
+</turbo-frame>

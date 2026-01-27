@@ -1,4 +1,16 @@
 Rails.application.routes.draw do
+  devise_for :users, path_prefix: "auth", controllers: {
+    passwords: "auth/passwords",
+    registrations: "auth/registrations",
+    sessions: "auth/sessions",
+    confirmations: "auth/confirmations",
+    unlocks: "auth/unlocks"
+  }
+  resources :users
+
+
+
+  get "home/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -10,5 +22,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 end

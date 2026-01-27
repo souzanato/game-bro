@@ -1,0 +1,5 @@
+<%= turbo_stream.prepend "users" do %>
+  <%= render @user %>
+<% end %>
+
+<%= turbo_stream.replace "modal", "" %>

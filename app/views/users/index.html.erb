@@ -1,0 +1,32 @@
+<%
+=begin
+%>
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Users" %>
+
+
+<div id="users" class="container">
+  <% @users.each do |user| %>
+    <%= render user %>
+  <% end %>
+</div>
+
+<%= link_to "New user", new_user_path %>
+<%
+=end
+%>
+
+<%= page_header(title: "Users", subtitle: "This is where your users goes") %>
+
+<%= turbo_stream_from "users" %>
+
+<div class="mb-3">
+  <%= link_to "Novo Usuário", new_user_path, data: { turbo_frame: "modal" } %>
+</div>
+
+<div id="users" data-controller="users">
+  <%= render @users %>
+</div>
+
+<turbo-frame id="modal"></turbo-frame>
